@@ -4,9 +4,31 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Zapier Design System - Primary Colors */
+  --color-zapier-orange: #FF4F00;
+  --color-zapier-orange-light: #FFF3E6;
+  --color-zapier-orange-dark: #CC3F00;
+  --color-zapier-blue: #6366F1;
+  --color-pure-white: #FFFFFF;
+  --color-warm-white: #FBFBF8;
+  --color-light-gray: #F8F9FA;
+  --color-medium-gray: #6B7280;
+  --color-dark-gray: #374151;
+  --color-charcoal: #2D2E2E;
+  --color-deep-charcoal: #201515;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --zap-radius-sm: 4px;
+  --zap-radius-md: 8px;
+  --zap-radius-lg: 12px;
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-large: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --zapier-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -44,25 +66,25 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --radius: var(--zap-radius-md);
+  --background: var(--color-pure-white);
+  --foreground: var(--color-charcoal);
+  --card: var(--color-pure-white);
+  --card-foreground: var(--color-charcoal);
+  --popover: var(--color-pure-white);
+  --popover-foreground: var(--color-charcoal);
+  --primary: var(--color-zapier-orange);
+  --primary-foreground: var(--color-zapier-orange-light);
+  --secondary: var(--color-light-gray);
+  --secondary-foreground: var(--color-charcoal);
+  --muted: var(--color-light-gray);
+  --muted-foreground: var(--color-medium-gray);
+  --accent: var(--color-light-gray);
+  --accent-foreground: var(--color-charcoal);
+  --destructive: var(--color-error);
+  --border: #E5E7EB;
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: var(--color-zapier-blue);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -118,5 +140,25 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
   }
+}
+
+/* Zapier Typography */
+.zap-text-display-large { font-size: 48px; line-height: 48px; font-weight: 600; }
+.zap-text-display-medium { font-size: 36px; line-height: 40px; font-weight: 600; }
+.zap-text-heading-large { font-size: 24px; line-height: 32px; font-weight: 600; }
+.zap-text-heading-medium { font-size: 20px; line-height: 28px; font-weight: 600; }
+.zap-text-heading-small { font-size: 16px; line-height: 24px; font-weight: 600; }
+.zap-text-body-large { font-size: 18px; line-height: 28px; font-weight: 400; }
+.zap-text-body-medium { font-size: 16px; line-height: 24px; font-weight: 400; }
+.zap-text-body-small { font-size: 14px; line-height: 20px; font-weight: 400; }
+.zap-text-caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+
+@layer utilities {
+  .zap-shadow-subtle { box-shadow: var(--shadow-subtle); }
+  .zap-shadow-medium { box-shadow: var(--shadow-medium); }
+  .zap-shadow-large { box-shadow: var(--shadow-large); }
+  .zap-transition-hover { transition: opacity var(--zapier-transition), transform var(--zapier-transition), box-shadow var(--zapier-transition); }
+  .zap-transition-focus { transition: border-color 100ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 100ms cubic-bezier(0.4, 0, 0.2, 1); }
 }
